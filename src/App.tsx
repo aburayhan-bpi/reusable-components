@@ -1,63 +1,31 @@
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  ClockIcon,
-  FireIcon,
-  StarIcon,
-} from "@heroicons/react/20/solid";
-import { useState } from "react";
-import { SortMenu } from "./components/SortMenu";
-import type { SortOption } from "./interfaces/globalTypes";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import Loader from "./pages/Loader";
 
 function App() {
-  const [sortOptions] = useState<SortOption[]>([
-    {
-      name: "Most Popular",
-      value: "popular",
-      current: true,
-      icon: <FireIcon className="h-4 w-4" />,
-    },
-    {
-      name: "Best Rating",
-      value: "rating",
-      current: false,
-      icon: <StarIcon className="h-4 w-4" />,
-    },
-    {
-      name: "Newest",
-      value: "newest",
-      current: false,
-      icon: <ClockIcon className="h-4 w-4" />,
-    },
-    {
-      name: "Price: Low to High",
-      value: "price-asc",
-      current: false,
-      icon: <ArrowUpIcon className="h-4 w-4" />,
-    },
-    {
-      name: "Price: High to Low",
-      value: "price-desc",
-      current: false,
-      icon: <ArrowDownIcon className="h-4 w-4" />,
-    },
-  ]);
+  const loaderItems = [
+    { label: "Normal Loader", type: undefined },
+    { label: "Loader 2", type: "spinner3" },
+    { label: "Dotted Loader", type: "dots" },
+    { label: "Bar Loader", type: "bars" },
+    { label: "Ripple Loader", type: "ripple", size: 60 },
+  ];
 
   return (
-    <div className="p-6">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="mb-6 text-xl font-semibold text-gray-800">
-          Product Filters
-        </h1>
-
-        <div className="flex items-center gap-4">
-          <SortMenu
-            options={sortOptions}
-            onSelect={(value) => console.log("Selected:", value)}
-            buttonLabel="Left aligned"
-            align="left"
-          />
-        </div>
+    <div className="my-10 px-10 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {loaderItems.map((loader, index) => (
+          <div
+            key={index}
+            className="flex flex-col items-center justify-center border rounded-lg p-6 shadow-sm"
+          >
+            <p className="mb-4 font-medium text-center">{loader.label}</p>
+            <Loader
+              type={loader.type as any}
+              size={loader.size ?? 40}
+              color="green"
+            />
+          </div>
+        ))}
       </div>
     </div>
   );
